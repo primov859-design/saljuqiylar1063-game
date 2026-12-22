@@ -1,1 +1,27 @@
 
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Prepare project
+        run: |
+          unzip -o Saljuqiylar_1063_10_bosqich.zip -d game
+
+      - name: Build APK
+        run: |
+          godot --headless --path game/Saljuqiylar_1063_10_bosqich --editor --quit
